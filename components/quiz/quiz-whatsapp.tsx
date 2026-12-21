@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { MessageCircle, Gift, CheckCircle2 } from 'lucide-react'
 
 type QuizWhatsappProps = {
   onContinue: () => void
@@ -9,62 +10,85 @@ type QuizWhatsappProps = {
 export function QuizWhatsapp({ onContinue }: QuizWhatsappProps) {
   const [whatsappClicked, setWhatsappClicked] = useState(false)
 
-  const whatsappUrl = 'https://sndflw.com/i/iamx4hWReSor7Novz1Fb'
+  const whatsappUrl =
+    'https://sndflw.com/i/iamx4hWReSor7Novz1Fb'
 
   const handleWhatsappClick = () => {
-    setWhatsappClicked(true)
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
+    setWhatsappClicked(true)
   }
 
   return (
     <section className="flex flex-1 flex-col justify-center py-10 text-center">
-      <div className="mx-auto w-full max-w-md">
-        <div className="mb-4 text-4xl" aria-hidden="true">
-          🎁
-        </div>
 
-        <h1 className="text-balance text-3xl font-bold tracking-tight text-foreground">
-          ¡Tu recetario está casi listo!
-        </h1>
-
-        <p className="mt-4 text-pretty text-base leading-7 text-muted-foreground">
-          Antes de acceder a tus recetas, únete gratis a la comunidad de
-          WhatsApp PombalFit 💗
-        </p>
-
-        <p className="mt-3 text-pretty text-sm leading-6 text-muted-foreground">
-          Compartimos recetas, consejos y contenido para ayudarte a seguir
-          cuidándote.
-        </p>
-
-        <button
-          type="button"
-          onClick={handleWhatsappClick}
-          className="mt-8 w-full rounded-2xl bg-[#25D366] px-6 py-4 text-base font-bold text-white shadow-sm transition hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2"
-        >
-          UNIRME AL GRUPO DE WHATSAPP →
-        </button>
-
-        <div className="mt-5">
-          <button
-            type="button"
-            onClick={onContinue}
-            disabled={!whatsappClicked}
-            className="w-full rounded-2xl bg-primary px-6 py-4 text-base font-bold text-primary-foreground shadow-sm transition disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            {whatsappClicked
-              ? 'YA ME HE UNIDO · CONTINUAR →'
-              : 'ÚNETE AL GRUPO PARA CONTINUAR'}
-          </button>
-        </div>
-
-        {!whatsappClicked && (
-          <p className="mt-3 text-xs leading-5 text-muted-foreground">
-            Pulsa primero el botón de WhatsApp para continuar y acceder a tus
-            recetas.
-          </p>
-        )}
+      <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-green-100">
+        <MessageCircle className="h-10 w-10 text-green-600" />
       </div>
+
+      <h1 className="mb-4 text-3xl font-bold text-foreground">
+        ¡Ya casi tienes tu KIT 365! 💗
+      </h1>
+
+      <p className="mb-6 text-base leading-relaxed text-muted-foreground">
+        Antes de conseguir tu regalo, únete a nuestra
+        comunidad gratuita de WhatsApp POMBALFIT.
+      </p>
+
+      <div className="mb-6 space-y-4 rounded-2xl bg-secondary p-5 text-left">
+
+        <div className="flex items-start gap-3">
+          <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-primary" />
+          <span>
+            Consejos de alimentación, entrenamiento y hábitos saludables.
+          </span>
+        </div>
+
+        <div className="flex items-start gap-3">
+          <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-primary" />
+          <span>
+            Recetas, motivación y contenido para cuidarte a partir de los 40.
+          </span>
+        </div>
+
+        <div className="flex items-start gap-3">
+          <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-primary" />
+          <span>
+            Una comunidad totalmente gratuita de mujeres como tú.
+          </span>
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        onClick={handleWhatsappClick}
+        className="flex w-full items-center justify-center gap-3 rounded-2xl bg-green-600 px-5 py-4 font-bold text-white transition-all hover:bg-green-700 active:scale-[0.99]"
+      >
+        <MessageCircle className="h-6 w-6" />
+        UNIRME A LA COMUNIDAD GRATIS
+      </button>
+
+      <p className="my-5 text-sm text-muted-foreground">
+        Pulsa el botón, únete a nuestra comunidad de WhatsApp
+        y vuelve a esta pantalla para conseguir tu regalo.
+      </p>
+
+      <button
+        type="button"
+        onClick={onContinue}
+        disabled={!whatsappClicked}
+        className="flex w-full items-center justify-center gap-3 rounded-2xl bg-primary px-5 py-4 font-bold text-primary-foreground transition-all hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        <Gift className="h-6 w-6" />
+        CONSEGUIR MI KIT 365
+      </button>
+
+      <p className="mt-6 text-sm text-muted-foreground">
+        ¡Estamos deseando acompañarte! 💗
+        <br />
+        Blanca y el equipo POMBALFIT
+      </p>
+
     </section>
   )
 }
