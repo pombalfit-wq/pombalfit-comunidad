@@ -6,6 +6,7 @@ import { QuizHeader } from './quiz-header'
 import { QuizWelcome } from './quiz-welcome'
 import { QuizQuestionScreen } from './quiz-question'
 import { QuizLeadForm } from './quiz-lead-form'
+import { QuizWhatsapp } from './quiz-whatsapp'
 import { QuizResult } from './quiz-result'
 import { cn } from '@/lib/utils'
 
@@ -15,8 +16,13 @@ type Direction = 'forward' | 'back'
 
 export function QuizApp({ config }: { config: QuizConfig }) {
   const totalQuestions = config.questions.length
+
+  const requiresWhatsapp =
+    config.id === 'comunidad-pombalfit'
+
   const leadStep = totalQuestions + 1
-  const resultStep = totalQuestions + 2
+  const whatsappStep = totalQuestions + 2
+  const resultStep = totalQuestions + (requiresWhatsapp ? 3 : 2)
 
   const [step, setStep] = useState(0)
   const [direction, setDirection] = useState<Direction>('forward')
@@ -57,7 +63,7 @@ export function QuizApp({ config }: { config: QuizConfig }) {
   }
 
   const goBack = () => {
-    if (step > 0 && step < resultStep) {
+    if (step > 0 && step <= leadStep) {
       goTo(step - 1, 'back')
     }
   }
@@ -72,10 +78,8 @@ export function QuizApp({ config }: { config: QuizConfig }) {
       [questionId]: value,
     }))
 
-    // Las preguntas abiertas NO avanzan automáticamente.
     if (!autoAdvance) return
 
-    // Las preguntas de opciones sí avanzan automáticamente.
     if (advanceTimer.current) return
 
     advanceTimer.current = setTimeout(() => {
@@ -99,7 +103,6 @@ export function QuizApp({ config }: { config: QuizConfig }) {
   const continueTextQuestion = () => {
     if (!question) return
 
-    // No permite continuar si la respuesta está vacía.
     if (!currentTextAnswer.trim()) return
 
     goTo(step + 1, 'forward')
@@ -110,7 +113,7 @@ export function QuizApp({ config }: { config: QuizConfig }) {
       ? 0
       : step >= resultStep
         ? 1
-        : step / (totalQuestions + 1)
+        : step / (resultStep - 1)
 
   return (
     <div className="relative flex min-h-dvh flex-col overflow-x-hidden bg-gradient-to-b from-secondary via-background to-background">
@@ -123,14 +126,16 @@ export function QuizApp({ config }: { config: QuizConfig }) {
         brand={config.brand}
         progress={progress}
         showProgress={step > 0}
-        canGoBack={step > 0 && step < resultStep}
+        canGoBack={step > 0 && step <= leadStep}
         onBack={goBack}
         stepLabel={
           isQuestion
             ? `Pregunta ${step} de ${totalQuestions}`
             : step === leadStep
               ? 'Tus datos'
-              : null
+              : requiresWhatsapp && step === whatsappStep
+                ? 'Únete a nuestra comunidad'
+                : null
         }
       />
 
@@ -192,6 +197,17 @@ export function QuizApp({ config }: { config: QuizConfig }) {
               privacyAccepted={privacyAccepted}
               onPrivacyChange={setPrivacyAccepted}
               onSubmitted={() =>
+                goTo(
+                  requiresWhatsapp ? whatsappStep : resultStep,
+                  'forward',
+                )
+              }
+            />
+          )}
+
+          {requiresWhatsapp && step === whatsappStep && (
+            <QuizWhatsapp
+              onContinue={() =>
                 goTo(resultStep, 'forward')
               }
             />
