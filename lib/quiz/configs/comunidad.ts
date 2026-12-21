@@ -5,15 +5,17 @@ export const recetasQuiz: QuizConfig = {
   brand: 'PombalFit',
 
   welcome: {
-    title: 'Queremos conocerte mejor 💗',
-    headline: 'Cuéntanos un poquito sobre ti',
+    title: '🎁 Tu KIT 365 POMBALFIT',
+    headline: 'Empieza a cuidarte a partir de los 40',
     description:
-      'Si formas parte de la comunidad PombalFit, nos encantaría saber en qué momento te encuentras, qué te gustaría conseguir y qué es lo que más te está costando. Tus respuestas nos ayudarán a conocerte mejor y a saber cómo podemos ayudarte.',
-    cta: 'EMPEZAR',
+      'Queremos ayudarte a construir hábitos saludables y aprender a cuidarte los 365 días del año. Cuéntanos un poquito sobre ti, únete a nuestra comunidad gratuita y consigue tu KIT 365 de regalo.',
+    cta: 'QUIERO MI KIT 365 GRATIS',
     highlights: [
-      'Solo unos minutos',
-      'Respuestas confidenciales',
-      'Queremos escucharte',
+      'Guía para empezar a cuidarte a partir de los 40',
+      'Hábitos saludables para tu día a día',
+      'Guía: Tu día perfecto',
+      'Recetas saludables y deliciosas',
+      'Totalmente gratuito',
     ],
   },
 
@@ -31,7 +33,7 @@ export const recetasQuiz: QuizConfig = {
 
     {
       id: 'objetivo',
-    title: '¿Cuál es tu principal objetivo en este momento?',
+      title: '¿Cuál es tu principal objetivo en este momento?',
       options: [
         { value: 'perder_grasa', label: 'Perder grasa' },
         { value: 'tonificar', label: 'Tonificar y ganar músculo' },
@@ -260,10 +262,10 @@ export const recetasQuiz: QuizConfig = {
   ],
 
   leadForm: {
-    title: '¡Gracias por contarnos un poquito más sobre ti! 💗',
+    title: '¡Ya casi tienes tu KIT 365! 💗',
     description:
-      'Déjanos tus datos para identificar tus respuestas. Si nos has indicado que quieres ayuda, nuestro equipo podrá revisar tu situación y contactar contigo personalmente.',
-    submitLabel: 'ENVIAR MIS RESPUESTAS',
+      'Déjanos tus datos para identificar tus respuestas y continuar hasta tu regalo. Si nos has indicado que quieres ayuda, nuestro equipo podrá revisar tu situación y contactar contigo personalmente.',
+    submitLabel: 'CONTINUAR PARA CONSEGUIR MI REGALO',
     privacyConsentLabel:
       'He leído y acepto la Política de Privacidad.',
     privacyPolicy: {
@@ -274,33 +276,34 @@ export const recetasQuiz: QuizConfig = {
   },
 
   result: {
-    title: '¡Gracias, {name}! 💗',
+    title: '¡Enhorabuena, {name}! 💗',
     description:
-      'Tus respuestas nos ayudan a conocer mejor a nuestra comunidad y a saber qué necesitas en este momento.',
+      'Gracias por contarnos un poquito más sobre ti. ¡Ya tienes disponible tu KIT 365 POMBALFIT!',
 
     primaryCta: {
-      label: 'CONOCER POMBALFIT',
-      url: 'https://pombalfit.com',
+      label: '🎁 CONSEGUIR MI KIT 365 GRATIS',
+      url: 'https://drive.google.com/drive/folders/1OUBi4ptJ2yvGRhZ2NTINowNn7_CvkU6D?usp=sharing',
       openInNewTab: true,
     },
 
     upsell: {
-      title: '¿Quieres hablar directamente con nosotras?',
+      title: '¿Te gustaría que te acompañásemos personalmente?',
       paragraphs: [
-        'Si nos has indicado que quieres ayuda, revisaremos tus respuestas para conocer mejor tu situación.',
-        'Y si prefieres dar el primer paso ahora, puedes escribirnos directamente por WhatsApp y contarnos cualquier duda que tengas.',
+        'El KIT 365 es un primer paso para empezar a cuidarte, mejorar tus hábitos y dedicarte el tiempo que mereces.',
+        'Si quieres perder grasa, ganar fuerza, mejorar tu alimentación y conseguir ser constante con una planificación adaptada a ti, nos encantaría acompañarte.',
+        'Escríbenos y te contamos cómo podemos ayudarte a conseguir tus objetivos.',
       ],
 
       cta: {
-        label: 'VISITAR POMBALFIT',
-        url: 'https://pombalfit.com',
+        label: 'CONOCER LOS PLANES POMBALFIT',
+        url: 'https://pombalfit.com/planes-pombalfit/?utm_source=kit365&utm_medium=cuestionario&utm_campaign=kit365',
         openInNewTab: true,
       },
 
       consultCta: {
-        label: 'HABLAR POR WHATSAPP',
+        label: 'HABLAR CON NOSOTRAS',
         url: `https://wa.me/34684693717?text=${encodeURIComponent(
-          'Hola PombalFit, acabo de completar la encuesta de la comunidad y me gustaría hablar con vosotras.'
+          'Hola PombalFit, acabo de conseguir mi KIT 365 y me gustaría recibir información sobre vuestros planes.'
         )}`,
         openInNewTab: true,
       },
