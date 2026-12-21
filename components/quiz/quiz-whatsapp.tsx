@@ -9,8 +9,7 @@ type QuizWhatsappProps = {
 export function QuizWhatsapp({ onContinue }: QuizWhatsappProps) {
   const [whatsappClicked, setWhatsappClicked] = useState(false)
 
-  const whatsappUrl =
-    'https://chat.whatsapp.com/Krv47ke51IrFkIdmSNddfG'
+  const whatsappUrl = 'https://sndflw.com/i/iamx4hWReSor7Novz1Fb'
 
   const handleWhatsappClick = () => {
     setWhatsappClicked(true)
