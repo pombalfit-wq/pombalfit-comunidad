@@ -1,6 +1,11 @@
 'use client'
 
-import { CheckCircle2, MessageCircle, Sparkles } from 'lucide-react'
+import {
+  CheckCircle2,
+  Gift,
+  MessageCircle,
+  Sparkles,
+} from 'lucide-react'
 import type { QuizConfig, QuizLink } from '@/lib/quiz/types'
 import {
   primaryButtonClass,
@@ -29,6 +34,9 @@ export function QuizResult({
   const headingRef = useFocusOnMount<HTMLHeadingElement>()
   const firstName = name.trim().split(/\s+/)[0] ?? ''
   const title = content.title.replace('{name}', firstName)
+
+  const isKit365 =
+    content.primaryCta?.label.includes('KIT 365')
 
   return (
     <div className="flex flex-1 flex-col gap-8 pt-10 sm:pt-14">
@@ -60,6 +68,74 @@ export function QuizResult({
         </p>
       </section>
 
+      {isKit365 && content.primaryCta ? (
+        <section
+          aria-labelledby="kit-title"
+          className="rounded-3xl border border-pink-200 bg-pink-50 p-6 text-center sm:p-8"
+        >
+          <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-white text-primary">
+            <Gift
+              className="size-9"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+          </div>
+
+          <span className="inline-flex rounded-full bg-white px-4 py-1 text-xs font-bold uppercase tracking-wider text-primary">
+            TU REGALO GRATUITO
+          </span>
+
+          <h2
+            id="kit-title"
+            className="mt-4 text-2xl font-bold text-primary sm:text-3xl"
+          >
+            KIT 365 POMBALFIT
+          </h2>
+
+          <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+            Tu primer paso para aprender a cuidarte a partir de los 40 y construir hábitos saludables los 365 días del año.
+          </p>
+
+          <ul className="mt-6 flex flex-col gap-4 text-left text-sm text-foreground sm:text-base">
+            {[
+              'Guía para empezar a cuidarte a partir de los 40',
+              'Hábitos saludables para tu día a día',
+              'Guía: Tu día perfecto',
+              'Recetas saludables, fáciles y deliciosas',
+            ].map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-3"
+              >
+                <CheckCircle2
+                  className="mt-0.5 size-5 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-7 flex flex-col gap-3">
+            <a
+              {...linkProps(content.primaryCta)}
+              className={primaryButtonClass}
+            >
+              {content.primaryCta.label}
+            </a>
+
+            <p className="text-xs text-muted-foreground">
+              Se abrirá una carpeta con todos tus regalos.
+              Podrás consultarlos y descargarlos gratuitamente.
+            </p>
+          </div>
+
+          <p className="mt-5 text-sm font-medium text-primary">
+            Un regalo de Blanca y todo el equipo de PombalFit. 💗
+          </p>
+        </section>
+      ) : null}
+
       <section
         aria-labelledby="upsell-title"
         className="rounded-3xl border border-border bg-secondary p-6 sm:p-8"
@@ -89,7 +165,11 @@ export function QuizResult({
           {content.upsell.consultCta ? (
             <a
               {...linkProps(content.upsell.consultCta)}
-              className={primaryButtonClass}
+              className={
+                isKit365
+                  ? secondaryButtonClass
+                  : primaryButtonClass
+              }
             >
               <MessageCircle
                 className="size-5"
